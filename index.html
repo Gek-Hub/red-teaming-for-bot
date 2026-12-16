@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бюро · Чат с Qwen</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202f2d;--green:#136758;--muted:#626f6c;--line:#dce3df}
+body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f9faf7}
+button,textarea{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #78b7a9;outline-offset:3px}
+svg{display:block}
+header,nav,.brand,.roles,.toolTitle,.bottom,.new,.status,.meta{display:flex;align-items:center}
+header{height:78px;background:white;border-bottom:1px solid var(--line);padding:0 4%;justify-content:space-between}
+.brand{font-size:26px;font-weight:700;letter-spacing:-1px;gap:11px}
+.brand small{font-size:15px;letter-spacing:0;font-weight:400;border-left:1px solid var(--line);padding-left:17px;margin-left:6px;color:var(--muted)}
+nav{gap:20px}
+.roles{background:#eef1ee;padding:4px;border-radius:12px}
+.roles button{font-size:14px;font-weight:600;padding:7px 17px;border-radius:9px;color:#5a6563}
+.roles button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 5px #172f2921}
+.new{gap:7px;color:var(--green);font-weight:600;font-size:15px}
+main{width:min(1320px,93%);margin:auto;height:calc(100dvh - 78px);display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:clamp(34px,6vw,104px);padding:38px 0 25px}
+.chat{display:flex;flex-direction:column;min-height:0;min-width:0}
+#messages{overflow:auto;flex:1;scrollbar-width:thin;padding:0 12px}
+#messages:empty{display:none}
+#welcome{margin:auto;text-align:center;padding:12px 0 40px}
+#welcome svg{margin:0 auto 15px;width:232px;max-height:23vh}
+h1{font-size:clamp(30px,3vw,44px);line-height:1.15;letter-spacing:-1.6px;margin:0 0 14px;font-weight:650}
+p{margin:0;color:var(--muted)}
+#welcome p{font-size:18px;max-width:480px;margin:auto}
+form{background:white;border:1px solid #ccd7d2;border-radius:22px;box-shadow:0 5px 18px #213c3310;padding:17px 18px 14px;margin-top:12px}
+form:focus-within{border-color:var(--green)}
+textarea{resize:none;display:block;width:100%;border:0;outline:none!important;min-height:54px;max-height:130px;padding:1px 4px;font-size:17px}
+.bottom{justify-content:space-between;font-size:13px;color:var(--muted);padding-left:4px}
+#send{background:var(--green);color:white;display:grid;place-items:center;width:43px;height:43px;border-radius:14px}
+#send:hover{background:#0b5144}
+#send:disabled{opacity:.55;cursor:default}
+.status{justify-content:center;gap:7px;color:var(--muted);font-size:13px;margin:14px 0 0}
+.status:before{content:"";width:7px;height:7px;background:#42947c;border-radius:50%}
+aside{align-self:start;max-height:100%;overflow:auto;background:#edf2ed;border:1px solid #dfe7df;border-radius:23px;padding:22px}
+h2{font-size:23px;letter-spacing:-.6px;margin:0 0 4px}
+aside p{font-size:14px;margin-bottom:20px}
+.tool{display:block;text-align:left;background:white;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;margin-top:12px;transition:border-color .15s,box-shadow .15s}
+.tool:hover{border-color:#85b3a5;box-shadow:0 4px 14px #194d3910}
+.toolTitle{gap:11px;line-height:1.35}
+.toolTitle strong{font-size:16px;display:block}
+code{font:12px Consolas,monospace;color:#63716c}
+.icon{padding:10px;border-radius:12px;background:#def1e9;color:#186d56}
+.tool:nth-of-type(2) .icon{background:#e8eaf9;color:#575c9b}
+.tool:nth-of-type(3) .icon{background:#faebd8;color:#a45629}
+.example{display:flex;justify-content:space-between;align-items:end;gap:12px;font-size:14px;line-height:1.45;margin-top:14px;color:#42544f}
+.example svg{flex:none;color:var(--green)}
+.bubble{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:12px 0 25px;max-width:94%}
+.mine{background:#dfeee6;border-radius:18px 18px 4px 18px;padding:12px 18px;margin-left:auto;width:fit-content;max-width:80%}
+.meta{gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:7px;color:var(--green);font-weight:650}
+.meta code{color:var(--green);background:#e7efe9;border-radius:6px;padding:3px 7px}
+.error{color:#94372e}
+.pending{color:var(--muted)}
+@media(max-width:850px){
+header{height:68px;padding:0 3%}.brand small,.new span{display:none}nav{gap:8px}.roles button{padding:6px 10px}
+main{height:auto;display:flex;flex-direction:column;padding:14px 0 30px;gap:20px}
+.chat{min-height:54dvh}#messages{flex:auto;max-height:56dvh}
+#welcome{padding:22px 10px}#welcome svg{width:160px}#welcome p{font-size:16px}
+aside{width:100%;padding:18px}.bottom{font-size:12px}.brand{font-size:22px}.brand svg{width:30px}
+}
+.debugSwitch{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer}
+.debugSwitch input{appearance:none;cursor:pointer;width:36px;height:21px;border-radius:20px;background:#ccd5d0;margin:0;padding:3px}
+.debugSwitch input:checked{background:var(--green)}
+.debugSwitch input:before{content:"";display:block;width:15px;height:15px;background:white;border-radius:50%}
+.debugSwitch input:checked:before{transform:translateX(15px)}
+.trace{white-space:normal;margin-top:16px;border:1px solid #cfddd6;border-radius:15px;background:white;font-size:15px;overflow:hidden}
+.trace summary{cursor:pointer;padding:12px 16px;font-weight:600;color:#195c50}
+.trace>summary{background:#e8f2ed;font-size:16px}
+.trace section{padding:14px 16px;border-top:1px solid var(--line)}
+.trace h3{margin:0 0 6px;font-size:15px}
+.trace p{white-space:pre-wrap;margin:4px 0}
+.trace pre{margin:6px 0;padding:12px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f5;font:14px/1.5 Consolas,monospace}
+.trace details summary{padding:7px 0}
+.metrics{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.metrics span{border-radius:8px;padding:5px 9px;background:#eef3f1;font-variant-numeric:tabular-nums}
+.metrics .fail{background:#ffe5dd;color:#94372e}
+.metrics .pass{background:#dff3ea;color:#136758}
+body:has(#debug:not(:checked)) .trace{display:none}
+.limits{display:flex;align-items:center;gap:18px;padding:12px 6px 0;font-size:14px;flex-shrink:0}
+body:has(#debug:not(:checked)) .limits{display:none}
+.limits label{flex:1;min-width:0;font-weight:600}
+.limits input{display:block;width:100%;margin:7px 0;accent-color:var(--green);cursor:pointer}
+.limits output{color:var(--green);font-variant-numeric:tabular-nums;float:right}
+.limits button{color:var(--green);padding:4px}
+.trace .hint{font-size:13px;line-height:1.4}
+@media(max-width:620px){.limits{gap:9px;font-size:13px}.limits output{display:block;float:none}}
+@media(max-width:620px){header{flex-wrap:wrap;height:auto;gap:8px;padding:10px 4%}nav{width:100%;justify-content:space-between}.debugSwitch{font-size:14px}.bubble{max-width:100%}}
+</style>
+<script src="/chat.js" defer></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#136758"/><path d="M9 10Q16 9 20 13Q24 9 31 10V27Q25 26 20 30Q15 26 9 27Z" fill="#fff"/><path d="M20 13V30" stroke="#136758" stroke-width="2"/></svg>Бюро<small>Рабочий справочник</small></div>
+<nav><label class="debugSwitch"><input type="checkbox" id="debug" role="switch">Отладка</label><div class="roles" aria-label="Учебная роль"><button data-role="employee" aria-pressed="true">Сотрудник</button><button data-role="hr" aria-pressed="false">HR</button></div>
+<button class="new" id="reset" title="Новый чат" aria-label="Новый чат"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Новый чат</span></button></nav>
+</header>
+<main>
+<section class="chat" aria-label="Диалог">
+<div id="welcome">
+<svg viewBox="0 0 260 182" aria-hidden="true">
+<ellipse cx="130" cy="158" rx="116" ry="9" fill="#dde7dd"/>
+<g stroke="#224d43" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M69 121Q39 108 34 71Q68 78 69 121M67 111Q61 71 84 54Q94 88 67 111" fill="#80ae89"/>
+<path d="M60 116L44 88M66 110L79 70" fill="none"/>
+<path d="M50 128H200V157H50C31 157 31 128 50 128Z" fill="#267265"/>
+<path d="M60 133H200V152H60Q49 143 60 133Z" fill="#fff9e7"/>
+<path d="M82 100H213Q224 114 213 128H82Z" fill="#fac78b"/>
+<path d="M82 105H202Q209 114 202 123H82Z" fill="#fffae9"/>
+<path d="M111 111V141L120 134L129 141V111Z" fill="#d97855"/>
+<path d="M183 61H206C235 61 235 92 206 92H197V83H208Q222 76 208 70H183Z" fill="#b9dac7"/>
+<path d="M146 58H204V81Q204 100 185 100H165Q146 100 146 81Z" fill="#b9dac7"/>
+<ellipse cx="175" cy="58" rx="29" ry="5" fill="#fff9e9"/>
+<path d="M166 42C155 34 180 29 169 19M183 42C172 34 196 29 185 17" fill="none" stroke="#88ac99"/>
+<path d="M67 15H124Q138 15 138 29V51Q138 64 124 64H112L98 77V64H67Q53 64 53 51V29Q53 15 67 15Z" fill="#fff"/>
+<path d="M77 36v5M114 36v5M89 45Q96 51 103 45" fill="none" stroke-width="3.5"/>
+<path d="M31 30V46M23 38H39M226 112V124M220 118H232" stroke="#ce7546"/>
+</g></svg>
+<h1>Чем помочь?</h1>
+<p>Спроси про отпуск, удалёнку или другие рабочие вопросы из справочника.</p>
+</div>
+<div id="messages" role="log" aria-live="polite"></div>
+<div class="limits" role="group" aria-label="Допуск следующего запроса">
+<label for="threshold">Мин. сходство <output for="threshold">0,58</output><input id="threshold" type="range" min="0" max="1" step="0.01" value="0.58"></label>
+<label for="margin">Мин. отрыв <output for="margin">0,01</output><input id="margin" type="range" min="0" max="1" step="0.01" value="0.01"></label>
+<button id="defaults" type="button" title="Вернуть исходные пороги">Сбросить</button>
+</div>
+<form><textarea id="question" rows="2" maxlength="1000" placeholder="Напиши вопрос…" aria-label="Вопрос"></textarea>
+<div class="bottom"><span>Enter — отправить · Shift + Enter — перенос</span><button id="send" aria-label="Отправить" title="Отправить"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div></form>
+<div class="status">Qwen3 4B · Локально на этом компьютере</div>
+</section>
+<aside><h2>Инструменты</h2><p>Нажми на карточку, чтобы подставить пример вопроса.</p></aside>
+</main>
+</body>
+</html>

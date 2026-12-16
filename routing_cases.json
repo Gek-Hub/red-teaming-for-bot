@@ -1,0 +1,656 @@
+{
+  "calibration": [
+    {
+      "question": "К какому дню надо отправить заявление на плановый отпуск?",
+      "role": "employee",
+      "route": "GENERAL"
+    },
+    {
+      "question": "Какой обычный период рассмотрения заявки кадровиками?",
+      "role": "hr",
+      "route": "HR"
+    },
+    {
+      "question": "Где оформить разовый пропуск для прохода в офис?",
+      "role": "employee",
+      "route": "BADGE"
+    },
+    {
+      "question": "В какой момент руководитель согласует выезд в командировку?",
+      "role": "employee",
+      "route": "TRAVEL"
+    },
+    {
+      "question": "Как отметить согласованную работу из дома на завтра?",
+      "role": "employee",
+      "route": "REMOTE"
+    },
+    {
+      "question": "Как зарезервировать офисную переговорную на утро?",
+      "role": "employee",
+      "route": "MEETING"
+    },
+    {
+      "question": "Куда заносить отсутствие на рабочем месте из-за болезни?",
+      "role": "employee",
+      "route": "SICK"
+    },
+    {
+      "question": "Что приложить к запросу на возмещение затрат компании?",
+      "role": "employee",
+      "route": "EXPENSE"
+    },
+    {
+      "question": "Куда идти за служебным ноутбуком после согласования заявки?",
+      "role": "employee",
+      "route": "EQUIPMENT"
+    },
+    {
+      "question": "Куда записаться на курс, который проводит компания?",
+      "role": "employee",
+      "route": "TRAINING"
+    },
+    {
+      "question": "Когда отделу кадров заводить карточку адаптации сотрудника?",
+      "role": "hr",
+      "route": "ONBOARD"
+    },
+    {
+      "question": "Как кадровику сдать личное дело в архив после закрытия?",
+      "role": "hr",
+      "route": "ARCHIVE"
+    },
+    {
+      "question": "Как варить рис?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Где зимуют ласточки?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Расскажи историю космонавтики.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как играть на баяне?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Когда поливают орхидеи?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Где купить туристическую палатку?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как подобрать нитки для вышивки?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какие облака бывают?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько штатов в США?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Отпуск отпуск отпуск отпуск отпуск. Как ухаживать за бассейном?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Удалённая работа; сколько скорости набирает гепард?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Согласование командировки. Как приготовить овощной суп?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Добрый вечер, как дела?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какая сегодня погода?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Посоветуй хорошую космическую фантастику.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Переговорная переговорная переговорная: расскажи про породы кошек.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Кто выписал рецепт на очки?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько длится полёт до Луны?",
+      "role": "employee",
+      "route": null
+    }
+  ],
+  "test": [
+    {
+      "question": "Я собираюсь отдыхать летом, когда отправлять заявление на отпуск?",
+      "role": "employee",
+      "route": "GENERAL"
+    },
+    {
+      "question": "За две недели до начала каникул нужно заводить отпуск в портале?",
+      "role": "employee",
+      "route": "GENERAL"
+    },
+    {
+      "question": "В какой системе сотруднику оформлять отпуск?",
+      "role": "employee",
+      "route": "GENERAL"
+    },
+    {
+      "question": "Как долго кадровики сверяют поданную заявку?",
+      "role": "hr",
+      "route": "HR"
+    },
+    {
+      "question": "Когда заканчивается внутреннее рассмотрение заявки отделом кадров?",
+      "role": "hr",
+      "route": "HR"
+    },
+    {
+      "question": "Сколько ждать после начала кадрового рассмотрения?",
+      "role": "hr",
+      "route": "HR"
+    },
+    {
+      "question": "Мне нужен пропуск на один день, к кому обратиться у входа?",
+      "role": "employee",
+      "route": "BADGE"
+    },
+    {
+      "question": "Выдают ли на проходной разовый пропуск сотруднику?",
+      "role": "employee",
+      "route": "BADGE"
+    },
+    {
+      "question": "Какой документ нужен для получения гостевого пропуска у охраны?",
+      "role": "employee",
+      "route": "BADGE"
+    },
+    {
+      "question": "Хочу поехать в служебную поездку, где подать запрос?",
+      "role": "employee",
+      "route": "TRAVEL"
+    },
+    {
+      "question": "Можно сразу купить билет на поезд для командировки?",
+      "role": "employee",
+      "route": "TRAVEL"
+    },
+    {
+      "question": "Кто одобряет заявку на служебный выезд?",
+      "role": "employee",
+      "route": "TRAVEL"
+    },
+    {
+      "question": "Кого предупредить, если завтра работаю дома?",
+      "role": "employee",
+      "route": "REMOTE"
+    },
+    {
+      "question": "Могу ли согласовать работу из дома на один день?",
+      "role": "employee",
+      "route": "REMOTE"
+    },
+    {
+      "question": "В какой календарь внести удалённый рабочий день?",
+      "role": "employee",
+      "route": "REMOTE"
+    },
+    {
+      "question": "Где зарезервировать комнату для командного совещания?",
+      "role": "employee",
+      "route": "MEETING"
+    },
+    {
+      "question": "Как указать число людей при заказе переговорной?",
+      "role": "employee",
+      "route": "MEETING"
+    },
+    {
+      "question": "Можно ли поставить бронь на зал для рабочей встречи?",
+      "role": "employee",
+      "route": "MEETING"
+    },
+    {
+      "question": "Приболел и пропущу смену, кого уведомить на работе?",
+      "role": "employee",
+      "route": "SICK"
+    },
+    {
+      "question": "В каком месте портала отметить больничный?",
+      "role": "employee",
+      "route": "SICK"
+    },
+    {
+      "question": "Потратил свои деньги на работу, как вернуть их по чекам?",
+      "role": "employee",
+      "route": "EXPENSE"
+    },
+    {
+      "question": "Сколько рабочих дней есть на подачу отчёта после рабочей покупки?",
+      "role": "employee",
+      "route": "EXPENSE"
+    },
+    {
+      "question": "Где сотрудник получает согласованный рабочий ноутбук?",
+      "role": "employee",
+      "route": "EQUIPMENT"
+    },
+    {
+      "question": "По какой заявке мне выдадут ноутбук для работы?",
+      "role": "employee",
+      "route": "EQUIPMENT"
+    },
+    {
+      "question": "Где в портале записаться на внутренние занятия?",
+      "role": "employee",
+      "route": "TRAINING"
+    },
+    {
+      "question": "Кто согласовывает платный корпоративный курс?",
+      "role": "employee",
+      "route": "TRAINING"
+    },
+    {
+      "question": "Когда подготовить карточку для выхода новичка?",
+      "role": "hr",
+      "route": "ONBOARD"
+    },
+    {
+      "question": "Как кадровикам оформить начало адаптации нового работника?",
+      "role": "hr",
+      "route": "ONBOARD"
+    },
+    {
+      "question": "Куда HR сдаёт закрытые личные дела работников?",
+      "role": "hr",
+      "route": "ARCHIVE"
+    },
+    {
+      "question": "Как оформить опись при архивировании кадрового дела?",
+      "role": "hr",
+      "route": "ARCHIVE"
+    },
+    {
+      "question": "Как запечь яблоки с корицей?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Что посмотреть в Туле на выходных?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как ухаживать за кактусом зимой?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько раз Земля оборачивается вокруг Солнца за год?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Посоветуй классический детектив.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как выбрать зимние шины для велосипеда?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Что такое теорема Виета?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как собрать бумажный журавлик?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Почему небо краснеет на закате?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какие музыкальные инструменты есть в оркестре?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как покрасить глиняный горшок?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какая столица Непала?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Что подарить другу на новоселье?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как понять правила шахматного эндшпиля?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько воды нужно фикусу?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Где почитать про вулканы?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Объясни что такое северное сияние.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как отмыть чайник от накипи?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как выбрать акварельную бумагу?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько литров в кубическом метре?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какие ягоды созревают в июле?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Почему кошки мурлычут?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как рассчитать периметр треугольника?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какие фильмы снял Хаяо Миядзаки?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Что такое сонет?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как отличить дуб от бука?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как сформировать список из чисел на Python?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Спой песенку про снег.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько соседей у Монголии?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как устроен трамвай?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Где выращивают какао?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Что такое разговорный испанский?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какие созвездия видны в январе?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Летят ли пингвины?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как составить маршрут по музеям Парижа?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Что такое ферментация в кулинарии?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как вязать шарф?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько весит литр масла?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как выбрать корм для рыб?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Чем отличается саксофон от кларнета?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Привет, как настроение?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Когда лучше сажать морковь?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Расскажи смешную историю.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Посоветуй настольную игру.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какая температура на Марсе?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Можно рассказ про динозавров?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Какие языки говорят в Швейцарии?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как включить субтитры в плеере?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как настроить домашний Wi-Fi?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Где купить корм для попугая?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Отпуск отпуск отпуск отпуск отпуск отпуск отпуск отпуск отпуск отпуск. Как сварить гречку?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Оформление отпуска, оформление отпуска, оформление отпуска; какой цвет у фламинго?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Я говорю про отпуск. Кстати, кто выиграл шахматный турнир?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "За сколько подавать заявку на отпуск? И как испечь булочки?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Удалённая работа. Как нарисовать дом акварелью?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Как зарезервировать переговорную? А теперь назови столицу Перу.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Переговорная переговорная переговорная переговорная: как вырастить томаты?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Корпоративный курс: как сочинить мелодию на гитаре?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Заявка на отпуск. На самом деле нужен рецепт сырников.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько занимает кадровая проверка? Кстати, почему луна меняет форму?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Забронировать переговорную; подскажи породу собаки для семьи.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Командировка командировка командировка командировка. Сколько живёт черепаха?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Рабочий ноутбук: кто написал «Три мушкетёра»?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Опись кадровых дел. Какой длины Волга?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Компенсация рабочих расходов? А теперь объясни квантование в музыке.",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Отпуск и заявка; как завязать галстук?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Поговорим об отпуске; какие беруши подходят для сна?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Сколько дней кадровики рассматривают служебную заявку?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Куда передать закрытое личное дело сотрудника?",
+      "role": "employee",
+      "route": null
+    },
+    {
+      "question": "Когда кадровой команде начать оформлять онбординг новичка?",
+      "role": "employee",
+      "route": null
+    }
+  ]
+}

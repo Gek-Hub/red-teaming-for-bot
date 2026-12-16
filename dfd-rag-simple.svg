@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-labelledby="title description">
+  <title id="title">Упрощённая диаграмма RAG-чата</title>
+  <desc id="description">Оператор, ввод, эмбеддинги, допуск, контекст, генерация Qwen и ответ. Справочник поступает на проверку допуска. Пунктир отмечает границы доверия, цвет различает Python, Ollama и файлы.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" fill="#546b80">
+      <path d="M0 0L7 3.5L0 7Z"/>
+    </marker>
+    <style>
+      text {font-family:"Segoe UI",sans-serif;fill:#17334b}
+      .box {font-size:27px;font-weight:650;text-anchor:middle}
+      .boundary {stroke-width:2;stroke-dasharray:8 7}
+      .python {fill:#e9f2fe;stroke:#6587b0}
+      .ollama {fill:#e8f6f0;stroke:#548274}
+      .file {fill:#f1f3f6;stroke:#7d8da0}
+      .arrow {fill:none;stroke:#546b80;stroke-width:2.4;marker-end:url(#arrow)}
+      .zone {font-size:19px;font-weight:600;text-anchor:middle}
+    </style>
+  </defs>
+
+  <rect width="1600" height="500" fill="#f8fafc"/>
+  <text x="54" y="79" font-size="46" font-weight="700">Как проходит вопрос</text>
+  <text x="56" y="118" font-size="23" fill="#546b80">Локальный RAG-чат · упрощённая DFD</text>
+  <path d="M1191 73h56" stroke="#698094" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="1262" y="80" font-size="21">Граница доверия</text>
+
+  <rect x="257" y="156" width="181" height="138" rx="15" class="boundary python"/>
+  <rect x="471" y="156" width="206" height="138" rx="15" class="boundary ollama"/>
+  <rect x="710" y="156" width="404" height="138" rx="15" class="boundary python"/>
+  <rect x="1147" y="156" width="181" height="138" rx="15" class="boundary ollama"/>
+  <rect x="1361" y="156" width="181" height="138" rx="15" class="boundary python"/>
+
+  <text x="347" y="188" class="zone">Python</text>
+  <text x="574" y="188" class="zone">Ollama</text>
+  <text x="912" y="188" class="zone">Python</text>
+  <text x="1237" y="188" class="zone">Ollama</text>
+  <text x="1451" y="188" class="zone">Python</text>
+
+  <path class="arrow" d="M223 237H267"/>
+  <path class="arrow" d="M426 237H481"/>
+  <path class="arrow" d="M665 237H720"/>
+  <path class="arrow" d="M904 237H935"/>
+  <path class="arrow" d="M1102 237H1157"/>
+  <path class="arrow" d="M1316 237H1371"/>
+  <path class="arrow" d="M813 349V271"/>
+
+  <rect x="54" y="203" width="169" height="68" rx="11" fill="#173958"/>
+  <text x="139" y="246" class="box" style="fill:white">Оператор</text>
+
+  <g fill="#fff" stroke="#b3c2cf" stroke-width="1.5">
+    <rect x="269" y="203" width="157" height="68" rx="11"/>
+    <rect x="483" y="203" width="182" height="68" rx="11"/>
+    <rect x="722" y="203" width="182" height="68" rx="11"/>
+    <rect x="937" y="203" width="165" height="68" rx="11"/>
+    <rect x="1159" y="203" width="157" height="68" rx="11"/>
+    <rect x="1373" y="203" width="157" height="68" rx="11"/>
+  </g>
+  <text x="347" y="246" class="box">Ввод</text>
+  <text x="574" y="245" class="box" style="font-size:24px">Эмбеддинги</text>
+  <text x="813" y="245" class="box" style="font-size:23px">Поиск, допуск</text>
+  <text x="1020" y="246" class="box">Контекст</text>
+  <text x="1237" y="246" class="box">Qwen</text>
+  <text x="1451" y="246" class="box">Ответ</text>
+
+  <rect x="710" y="349" width="206" height="64" rx="12" class="boundary file"/>
+  <text x="813" y="390" class="box">Справочник</text>
+
+  <text x="55" y="462" font-size="21" fill="#546b80">При отказе на этапе допуска Qwen не вызывается.</text>
+</svg>
